@@ -301,8 +301,7 @@
       }
 
       /* זמני תפילות בשורה אחת, מימין לשמאל לפי סדר התפילות:
-         מנחה של כניסת שבת ראשונה מימין (5 דקות לפני הדלקת נרות),
-         אחריה שחרית שבת 9:00, מנחה שבת (30 דקות לפני צאת שבת),
+         שחרית שבת 9:00 ראשונה מימין, אחריה מנחה שבת 16:15,
          וערבית בצאת שבת משמאל. */
       .prayers-label {
         font-size: min(2.6vh, 1.55vw);
@@ -410,11 +409,11 @@
         .cd-box span { font-size: 0.78rem; }
         .cd-done { font-size: 1.5rem; }
         .prayers-label { font-size: 0.98rem; margin: 24px 0 8px; }
-        .prayers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .prayers { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
         .prayer-chip { padding: 10px 4px; border-radius: 14px; }
         .prayer-chip .label { font-size: 0.95rem; }
-        .prayer-chip .value { font-size: 1.45rem; }
-        .prayer-chip .where { font-size: 0.8rem; }
+        .prayer-chip .value { font-size: 1.35rem; }
+        .prayer-chip .where { font-size: 0.78rem; line-height: 1.3; }
         .clock-line { font-size: 0.98rem; padding: 6px 16px; margin-bottom: 18px; gap: 2px 10px; }
         .clock-time { font-size: 1.2rem; }
         .daily-times { font-size: 0.9rem; margin-top: 18px; line-height: 1.7; white-space: normal; }
@@ -457,7 +456,7 @@
         <div class="times">
           <div class="time-chip">
             <span class="label">🕯️ הדלקת נרות</span>
-            <span class="value" id="candleTime">16:18</span>
+            <span class="value" id="candleTime">16:08</span>
             <span class="where">יום שישי · קרית השרון</span>
           </div>
           <div class="time-chip">
@@ -476,18 +475,13 @@
         <p class="prayers-label">זמני תפילות</p>
         <div class="prayers">
           <div class="prayer-chip">
-            <span class="label">מנחה</span>
-            <span class="value" id="minchaTime">16:13</span>
-            <span class="where">ערב שבת</span>
-          </div>
-          <div class="prayer-chip">
             <span class="label">שחרית</span>
             <span class="value">9:00</span>
             <span class="where">שבת בבוקר</span>
           </div>
           <div class="prayer-chip">
             <span class="label">מנחה</span>
-            <span class="value" id="minchaShabbatTime">16:49</span>
+            <span class="value" id="minchaShabbatTime">16:15</span>
             <span class="where">שבת אחר הצהריים</span>
           </div>
           <div class="prayer-chip">
@@ -515,9 +509,13 @@
            לשינוי עיר: החליפו את הקואורדינטות ואת דקות הדלקת הנרות לפני השקיעה.
            ===================================================================== */
         var CITY_LAT = 32.304418, CITY_LON = 34.873231; /* קרית השרון, נתניה */
-        var CANDLE_MIN_BEFORE_SUNSET = 20;
-        var MINCHA_MIN_BEFORE_CANDLE = 5; /* מנחה ערב שבת: 5 דקות לפני כניסת שבת */
-        var MINCHA_SHABBAT_MIN_BEFORE_MOTZEI = 30; /* מנחה שבת: 30 דקות לפני צאת שבת; ערבית בצאת שבת */
+        /* כניסת שבת וצאת שבת לפי דף זמני היום של חב״ד בישראל
+           (https://www.chabad.org.il/Time/Index.asp?CategoryID=176),
+           לפי שיטת חב״ד: בנתניה כניסת שבת היא 30 דקות לפני השקיעה
+           (למשל פרשת ויגש תשפ״ז: כניסה 16:08, צאת שבת 17:19),
+           וצאת שבת בצאת הכוכבים — השמש 8.5° מתחת לאופק (זניט 98.5). */
+        var CANDLE_MIN_BEFORE_SUNSET = 30;
+        var MINCHA_SHABBAT_TIME = "16:15"; /* מנחה שבת בשעה קבועה; ערבית בצאת שבת */
         /* וידאו ימי חול: סרטון יחיד מערוץ JEM בעברית ביוטיוב
            ("הרבי מליובאוויטש") — הסרטון החדש ביותר בערוץ נכון ל־16.12.2026:
            "כשהחושך מכסה את הארץ..." (פורסם 6.12.2026), מתנגן בלולאה.
@@ -905,14 +903,13 @@
           noteEl.textContent = notes.join(" · ");
           noteEl.hidden = notes.length === 0;
 
-          candleMs = eveningInstant(friRD, 90.833, -CANDLE_MIN_BEFORE_SUNSET);
-          motzeiMs = eveningInstant(satRD, 98.5, 0);
+          /* עיגול כמו בלוח המודפס: כניסת שבת מעוגלת לדקה שלמטה,
+             צאת שבת לדקה שלמעלה */
+          candleMs = Math.floor(sunInstant(friRD, 90.833, false, -CANDLE_MIN_BEFORE_SUNSET, false) / 60000) * 60000;
+          motzeiMs = Math.ceil(sunInstant(satRD, 98.5, false, 0, false) / 60000) * 60000;
           document.getElementById("candleTime").textContent = formatIsraelTime(candleMs);
           document.getElementById("motzeiTime").textContent = formatIsraelTime(motzeiMs);
-          var minchaMs = candleMs - MINCHA_MIN_BEFORE_CANDLE * 60000;
-          document.getElementById("minchaTime").textContent = formatIsraelTime(minchaMs);
-          var minchaShabbatMs = motzeiMs - MINCHA_SHABBAT_MIN_BEFORE_MOTZEI * 60000;
-          document.getElementById("minchaShabbatTime").textContent = formatIsraelTime(minchaShabbatMs);
+          document.getElementById("minchaShabbatTime").textContent = MINCHA_SHABBAT_TIME;
           document.getElementById("arvitTime").textContent = formatIsraelTime(motzeiMs);
           document.getElementById("kicker").textContent = kickerText();
 
