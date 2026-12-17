@@ -167,6 +167,29 @@
         color: #fdfaf0;
       }
 
+      /* התמונות שהמשתמש העלה: מוצגות כרקע במקום הווידאו/רקע השבת
+         לפי הבחירה בפאנל; כמה תמונות מתחלפות כמצגת במעבר רך */
+      .hero-img.slides-mode::after { display: none; }
+      .hero-slides {
+        position: absolute; inset: 0;
+        background: #0a1430;
+        z-index: 2;
+        overflow: hidden;
+      }
+      .hero-slides[hidden] { display: none; }
+      .hero-slides img {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover; object-position: center;
+        display: block;
+        opacity: 0;
+        transition: opacity 1.2s ease;
+      }
+      .hero-slides img.active { opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-slides img { transition: none; }
+      }
+
       .kicker {
         color: var(--gold-bright);
         font-weight: 700;
@@ -228,8 +251,8 @@
       }
       .clock-sep { color: var(--gold-bright); }
 
-      /* בועות הדלקת נרות וצאת שבת ממורכזות ביחס למסגרת, מימין לשמאל:
-         הדלקת נרות ראשונה מימין, צאת שבת משמאלה */
+      /* בועות כניסת שבת וצאת שבת ממורכזות ביחס למסגרת, מימין לשמאל:
+         כניסת שבת ראשונה מימין, צאת שבת משמאלה */
       .times {
         display: flex; flex-wrap: wrap; gap: 1.2vw; margin-bottom: 1.6vh;
         direction: rtl; justify-content: center;
@@ -271,7 +294,7 @@
         margin: 0 0 0.8vh;
         text-align: center;
       }
-      /* ספירה לאחור להדלקת נרות: הימים בצד שמאל והשניות בצד ימין,
+      /* ספירה לאחור לכניסת שבת: הימים בצד שמאל והשניות בצד ימין,
          וביניהם שעות ודקות — כמו שעון, מהיחידה הגדולה לקטנה משמאל לימין */
       .countdown { display: flex; gap: 0.7vw; justify-content: center; direction: ltr; }
       .cd-box {
@@ -301,7 +324,7 @@
       }
 
       /* זמני תפילות בשורה אחת, מימין לשמאל לפי סדר התפילות:
-         שחרית שבת 9:00 ראשונה מימין, אחריה מנחה שבת 16:15,
+         שחרית שבת 9:00 ראשונה מימין, אחריה מנחה של שבת (3 דקות לפני כניסת שבת של אותו שבוע, בכל שבת),
          וערבית בצאת שבת משמאל. */
       .prayers-label {
         font-size: min(2.6vh, 1.55vw);
@@ -464,6 +487,69 @@
         border-radius: 10px; padding: 10px; cursor: pointer;
       }
       .add-video-btn:hover { background: rgba(227, 185, 89, 0.1); }
+      .upload-btn {
+        position: relative;
+        display: block; width: 100%; text-align: center;
+        font-family: inherit; font-size: 0.95rem; font-weight: 700;
+        color: var(--gold-bright); background: transparent;
+        border: 1px dashed rgba(227, 185, 89, 0.55);
+        border-radius: 10px; padding: 12px 10px; cursor: pointer;
+      }
+      .upload-btn:hover, .upload-btn:focus-within { background: rgba(227, 185, 89, 0.1); }
+      .upload-btn input[type="file"] {
+        position: absolute; width: 1px; height: 1px;
+        opacity: 0; overflow: hidden;
+      }
+      .images-drop.drag-over .upload-btn {
+        background: rgba(227, 185, 89, 0.2);
+        border-color: var(--gold-bright);
+      }
+      .thumbs {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+        gap: 8px; margin-top: 10px;
+      }
+      .thumbs:empty { margin-top: 0; }
+      .thumb {
+        position: relative; border-radius: 10px; overflow: hidden;
+        border: 1px solid rgba(227, 185, 89, 0.4);
+        aspect-ratio: 4 / 3; background: rgba(255, 255, 255, 0.05);
+      }
+      .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .thumb-remove {
+        position: absolute; top: 4px; left: 4px;
+        width: 26px; height: 26px; line-height: 1;
+        font-family: inherit; font-size: 0.85rem;
+        color: #fdfaf0; background: rgba(10, 20, 48, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 999px; cursor: pointer; padding: 0;
+      }
+      .thumb-remove:hover { background: rgba(160, 50, 30, 0.9); }
+      .thumb-num {
+        position: absolute; bottom: 4px; right: 6px;
+        font-size: 0.75rem; font-weight: 800; color: #fdfaf0;
+        background: rgba(10, 20, 48, 0.75);
+        border-radius: 999px; padding: 1px 8px;
+      }
+      .images-row[hidden] { display: none; }
+      .images-row {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        margin-top: 10px; font-weight: 600; color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+      .images-row select {
+        font-family: inherit; font-size: 0.92rem; font-weight: 700;
+        color: #fdfaf0; background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(227, 185, 89, 0.35);
+        border-radius: 8px; padding: 6px 8px;
+      }
+      .clear-images-btn {
+        font-family: inherit; font-size: 0.88rem; font-weight: 700;
+        color: var(--ink-soft); background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 999px; padding: 6px 14px; cursor: pointer;
+        margin-inline-start: auto;
+      }
+      .clear-images-btn:hover { color: #ffb4a2; border-color: #e07a5f; }
       .bg-options { display: flex; flex-direction: column; gap: 8px; }
       .bg-option {
         display: flex; align-items: center; gap: 10px;
@@ -528,7 +614,7 @@
         .hero-img::after {
           background: linear-gradient(to top, rgba(16,29,66,0.65), rgba(16,29,66,0) 55%);
         }
-        .hero-img.video-mode { height: 42vh; min-height: 42vh; }
+        .hero-img.video-mode, .hero-img.slides-mode { height: 42vh; min-height: 42vh; }
         .video-credit, .sound-btn { bottom: 60px; font-size: 0.82rem; padding: 4px 12px; }
         .video-credit { right: 10px; font-size: 0.95rem; padding: 7px 16px; }
         .credit-full { display: none; }
@@ -592,6 +678,11 @@
           <a class="video-credit" id="videoCredit" href="https://www.youtube.com/watch?v=ofB-EvawV2A" target="_blank" rel="noopener"><span class="credit-full" id="creditFull">וידאו של הרבי · JEM בעברית · </span>▶ לצפייה ביוטיוב ↗</a>
           <button type="button" class="sound-btn" id="soundBtn" aria-pressed="false">🔊 להפעלת קול</button>
         </div>
+        <!-- התמונות שהועלו ידנית בפאנל העריכה (מצגת כשיש כמה) -->
+        <div class="hero-slides" id="heroSlides" hidden aria-hidden="true">
+          <img id="slideImgA" alt="" />
+          <img id="slideImgB" alt="" />
+        </div>
       </div>
       <div class="hero-text">
         <figure class="rebbe-portrait">
@@ -610,8 +701,8 @@
         </p>
         <div class="times">
           <div class="time-chip">
-            <span class="label">🕯️ הדלקת נרות</span>
-            <span class="value" id="candleTime">16:08</span>
+            <span class="label">🕯️ כניסת שבת</span>
+            <span class="value" id="shabbatEntryTime">16:16</span>
             <span class="where">יום שישי · קרית השרון</span>
           </div>
           <div class="time-chip">
@@ -620,7 +711,7 @@
             <span class="where">מוצאי שבת · קרית השרון</span>
           </div>
         </div>
-        <p class="countdown-label" id="cdLabel">עד הדלקת נרות נשארו:</p>
+        <p class="countdown-label" id="cdLabel">עד כניסת שבת נשארו:</p>
         <div class="countdown" id="countdown" aria-live="off">
           <div class="cd-box"><b id="cdD">–</b><span>ימים</span></div>
           <div class="cd-box"><b id="cdH">–</b><span>שעות</span></div>
@@ -636,7 +727,7 @@
           </div>
           <div class="prayer-chip">
             <span class="label">מנחה</span>
-            <span class="value" id="minchaShabbatTime">16:15</span>
+            <span class="value" id="minchaShabbatTime">16:13</span>
             <span class="where">שבת אחר הצהריים</span>
           </div>
           <div class="prayer-chip">
@@ -666,16 +757,41 @@
         </div>
 
         <section class="settings-section">
-          <h3>סרטי יוטיוב — מתנגנים בלולאה</h3>
-          <p class="settings-hint">הדביקו קישור לסרטון בכל שורה. כמה סרטונים יתנגנו אחד אחרי השני ויחזרו להתחלה בלולאה. אפשר להדביק גם קישור לפלייליסט שלם.</p>
+          <h3>סרטי יוטיוב ופלייליסט — מתנגנים בלולאה</h3>
+          <p class="settings-hint">הדביקו קישור לסרטון בכל שורה — כמה סרטונים יתנגנו אחד אחרי השני ויחזרו להתחלה בלולאה. אפשר להדביק גם קישור לפלייליסט (Playlist) שלם מיוטיוב, והוא יתנגן במלואו בלולאה.</p>
           <div id="videoRows"></div>
           <button type="button" class="add-video-btn" id="addVideoBtn">+ הוספת סרטון</button>
+        </section>
+
+        <section class="settings-section images-drop" id="imagesDrop">
+          <h3>התמונות שלי</h3>
+          <p class="settings-hint">העלו תמונה אחת או רשימה של תמונות מהמחשב (אפשר גם לגרור לכאן). התמונות נשמרות בדפדפן הזה ויישארו גם אחרי רענון. אם יש כמה תמונות, הן יתחלפו כמצגת. כדי להציג אותן, בחרו למטה ב״רקע התצוגה״ את אפשרות התמונות.</p>
+          <label class="upload-btn">
+            📷 העלאת תמונה / תמונות
+            <input type="file" id="imageUpload" accept="image/*" multiple />
+          </label>
+          <div class="thumbs" id="imageThumbs"></div>
+          <div class="images-row" id="imagesRow" hidden>
+            <label for="slideSeconds">החלפת תמונה כל</label>
+            <select id="slideSeconds">
+              <option value="5">5 שניות</option>
+              <option value="10">10 שניות</option>
+              <option value="15">15 שניות</option>
+              <option value="30">30 שניות</option>
+              <option value="60">דקה</option>
+            </select>
+            <span id="imagesCount"></span>
+            <button type="button" class="clear-images-btn" id="clearImagesBtn">מחיקת כל התמונות</button>
+          </div>
+          <p class="settings-hint" id="imagesStatus" style="margin-top:8px" hidden></p>
         </section>
 
         <section class="settings-section">
           <h3>רקע התצוגה</h3>
           <div class="bg-options">
             <label class="bg-option"><input type="radio" name="bgMode" value="auto" /> אוטומטי — וידאו בימי חול, רקע שבת בשבת ובחג</label>
+            <label class="bg-option"><input type="radio" name="bgMode" value="autoImages" /> התמונות שלי בימי חול, רקע שבת בשבת ובחג</label>
+            <label class="bg-option"><input type="radio" name="bgMode" value="images" /> התמונות שלי תמיד (גם בשבת ובחג)</label>
             <label class="bg-option"><input type="radio" name="bgMode" value="shabbat" /> רקע שבת תמיד</label>
             <label class="bg-option"><input type="radio" name="bgMode" value="video" /> וידאו תמיד</label>
           </div>
@@ -703,7 +819,7 @@
           <button type="button" class="reset-btn" id="settingsReset">איפוס לברירת מחדל</button>
           <button type="button" class="cancel-btn" id="settingsCancel">סגירה</button>
         </div>
-        <p class="settings-note">ההגדרות נשמרות בדפדפן הזה ויישארו גם אחרי רענון הדף.</p>
+        <p class="settings-note">ההגדרות והתמונות שהועלו נשמרות בדפדפן הזה ויישארו גם אחרי רענון הדף. איפוס לברירת מחדל מחזיר את התצוגה הרגילה אך שומר את התמונות שהועלו — למחיקתן השתמשו ב״מחיקת כל התמונות״.</p>
       </div>
     </div>
 
@@ -714,16 +830,16 @@
         /* =====================================================================
            שבוע דינמי: פרשה, תאריך עברי וזמני שבת מחושבים בדפדפן בכל פתיחה,
            לפי השבת הקרובה — בלי שרת ובלי צורך לעדכן את הקובץ משבוע לשבוע.
-           לשינוי עיר: החליפו את הקואורדינטות ואת דקות הדלקת הנרות לפני השקיעה.
+           לשינוי עיר: החליפו את הקואורדינטות ואת דקות כניסת שבת לפני השקיעה.
            ===================================================================== */
         var CITY_LAT = 32.304418, CITY_LON = 34.873231; /* קרית השרון, נתניה */
         /* כניסת שבת וצאת שבת לפי דף זמני היום של חב״ד בישראל
            (https://www.chabad.org.il/Time/Index.asp?CategoryID=176),
-           לפי שיטת חב״ד: בנתניה כניסת שבת היא 30 דקות לפני השקיעה
-           (למשל פרשת ויגש תשפ״ז: כניסה 16:08, צאת שבת 17:19),
+           לפי שיטת חב״ד: בנתניה כניסת שבת היא 22 דקות לפני השקיעה הנראית
+           (למשל פרשת ויגש תשפ״ז: שקיעה 16:38, כניסה 16:16, צאת שבת 17:19),
            וצאת שבת בצאת הכוכבים — השמש 8.5° מתחת לאופק (זניט 98.5). */
-        var CANDLE_MIN_BEFORE_SUNSET = 30;
-        var MINCHA_SHABBAT_TIME = "16:15"; /* מנחה שבת בשעה קבועה; ערבית בצאת שבת */
+        var SHABBAT_ENTRY_MIN_BEFORE_SUNSET = 22;
+        var MINCHA_MIN_BEFORE_SHABBAT_ENTRY = 3; /* מנחה של שבת: תמיד 3 דקות לפני זמן כניסת שבת של אותו שבוע, בכל שבת; ערבית בצאת שבת */
         /* וידאו ימי חול: סרטון יחיד מערוץ JEM בעברית ביוטיוב
            ("הרבי מליובאוויטש") — הסרטון החדש ביותר בערוץ נכון ל־16.12.2026:
            "כשהחושך מכסה את הארץ..." (פורסם 6.12.2026), מתנגן בלולאה.
@@ -745,8 +861,11 @@
             videos: [{ type: "video", id: VIDEO_ID }],
             soundOn: false,
             volume: 100,
-            bgMode: "auto", /* auto | shabbat | video */
-            message: ""
+            /* auto | autoImages | images | shabbat | video */
+            bgMode: "auto",
+            message: "",
+            images: [], /* תמונות שהועלו ידנית (data URL, מוקטנות) */
+            slideSeconds: 10 /* קצב החלפת תמונות במצגת */
           };
         }
         function loadSettings() {
@@ -766,16 +885,27 @@
             if (p && typeof p.volume === "number" && isFinite(p.volume)) {
               s.volume = Math.max(0, Math.min(100, Math.round(p.volume)));
             }
-            if (p && ["auto", "shabbat", "video"].indexOf(p.bgMode) !== -1) s.bgMode = p.bgMode;
+            if (p && ["auto", "autoImages", "images", "shabbat", "video"].indexOf(p.bgMode) !== -1) s.bgMode = p.bgMode;
             if (p && typeof p.message === "string") s.message = p.message;
+            if (p && Array.isArray(p.images)) {
+              s.images = p.images.filter(function (src) {
+                return typeof src === "string" && src.indexOf("data:image/") === 0;
+              }).slice(0, 30);
+            }
+            if (p && [5, 10, 15, 30, 60].indexOf(p.slideSeconds) !== -1) s.slideSeconds = p.slideSeconds;
+            /* בלי תמונות אין מצב תמונות — חוזרים לאוטומטי */
+            if (!s.images.length && (s.bgMode === "images" || s.bgMode === "autoImages")) s.bgMode = "auto";
           } catch (err) { /* localStorage חסום — ממשיכים עם ברירת המחדל */ }
           return s;
         }
         var settings = loadSettings();
+        /* מחזיר true אם נשמר; false אם הדפדפן דחה (למשל התמונות גדולות
+           מדי למכסת האחסון) — הפאנל מציג אז הודעה מתאימה */
         function saveSettings() {
           try {
             window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-          } catch (err) { /* בלי שמירה — ההגדרות יחולו עד הרענון הבא */ }
+            return true;
+          } catch (err) { return false; }
         }
 
         /* פירוש קישור יוטיוב שהודבק בפאנל: סרטון יחיד או פלייליסט שלם.
@@ -1088,11 +1218,11 @@
           if (Date.now() > eveningInstant(sat, 98.5, 0)) sat += 7;
           return sat;
         })();
-        var candleMs = 0, motzeiMs = 0, cdMode = "";
+        var shabbatEntryMs = 0, motzeiMs = 0, cdMode = "";
 
         function kickerText() {
           var now = Date.now();
-          return (now >= candleMs && now < motzeiMs ? "השבת הנוכחית" : "השבת הקרובה") + " · קרית השרון, נתניה";
+          return (now >= shabbatEntryMs && now < motzeiMs ? "השבת הנוכחית" : "השבת הקרובה") + " · קרית השרון, נתניה";
         }
 
         /* שם פרשה ארוך (למשל פרשות מחוברות) מוקטן כדי לא להיכנס מתחת לתמונת הרבי */
@@ -1188,20 +1318,21 @@
           noteEl.textContent = notes.join(" · ");
           noteEl.hidden = notes.length === 0;
 
-          /* עיגול כמו בלוח המודפס: כניסת שבת מעוגלת לדקה שלמטה,
-             צאת שבת לדקה שלמעלה */
-          candleMs = Math.floor(sunInstant(friRD, 90.833, false, -CANDLE_MIN_BEFORE_SUNSET, false) / 60000) * 60000;
+          /* עיגול כמו בלוח של חב״ד: כניסת שבת (22 דקות לפני השקיעה הנראית)
+             מעוגלת לדקה הקרובה, צאת שבת לדקה שלמעלה */
+          shabbatEntryMs = Math.round(sunInstant(friRD, 90.833, false, -SHABBAT_ENTRY_MIN_BEFORE_SUNSET, false) / 60000) * 60000;
           motzeiMs = Math.ceil(sunInstant(satRD, 98.5, false, 0, false) / 60000) * 60000;
-          document.getElementById("candleTime").textContent = formatIsraelTime(candleMs);
+          document.getElementById("shabbatEntryTime").textContent = formatIsraelTime(shabbatEntryMs);
           document.getElementById("motzeiTime").textContent = formatIsraelTime(motzeiMs);
-          document.getElementById("minchaShabbatTime").textContent = MINCHA_SHABBAT_TIME;
+          document.getElementById("minchaShabbatTime").textContent =
+            formatIsraelTime(shabbatEntryMs - MINCHA_MIN_BEFORE_SHABBAT_ENTRY * 60000);
           document.getElementById("arvitTime").textContent = formatIsraelTime(motzeiMs);
           document.getElementById("kicker").textContent = kickerText();
 
           cdMode = "";
           updateCountdown();
         }
-        /* ----- ספירה לאחור להדלקת נרות ----- */
+        /* ----- ספירה לאחור לכניסת שבת ----- */
         function setCdMode(mode, html) {
           if (cdMode !== mode) { cdMode = mode; countdown.innerHTML = html; }
         }
@@ -1212,15 +1343,15 @@
             renderWeek();
             return;
           }
-          if (now >= candleMs) {
-            cdLabel.textContent = "הנרות כבר דולקים";
+          if (now >= shabbatEntryMs) {
+            cdLabel.textContent = "השבת כבר נכנסה";
             setCdMode("shabbat", '<p class="cd-done">שבת שלום! צאת שבת ב־' + formatIsraelTime(motzeiMs) + '</p>');
             document.getElementById("kicker").textContent = kickerText();
             return;
           }
-          cdLabel.textContent = "עד הדלקת נרות נשארו:";
+          cdLabel.textContent = "עד כניסת שבת נשארו:";
           setCdMode("boxes", BOXES_HTML);
-          var diff = Math.floor((candleMs - now) / 1000);
+          var diff = Math.floor((shabbatEntryMs - now) / 1000);
           document.getElementById("cdD").textContent = Math.floor(diff / 86400);
           document.getElementById("cdH").textContent = pad(Math.floor((diff % 86400) / 3600));
           document.getElementById("cdM").textContent = pad(Math.floor((diff % 3600) / 60));
@@ -1234,6 +1365,10 @@
         var videoCredit = document.getElementById("videoCredit");
         var creditFull = document.getElementById("creditFull");
         var videoMode = null, currentVideoSrc = "";
+        var heroSlides = document.getElementById("heroSlides");
+        var slideLayers = [document.getElementById("slideImgA"), document.getElementById("slideImgB")];
+        var slideIndex = 0, slideTimer = null, activeLayer = 0;
+        var appliedImages = null, appliedSlideSeconds = 0;
 
         function isYomTovNow(now) {
           /* התאריך העברי מתחלף בשקיעה, כמו בשעון */
@@ -1303,28 +1438,82 @@
         rebbeVideo.addEventListener("load", function () {
           if (settings.soundOn) setTimeout(function () { applyAudio(); }, 800);
         });
+        /* ----- מצגת התמונות שהועלו ידנית -----
+           שתי שכבות מתחלפות במעבר רך; תמונה אחת מוצגת קבועה.
+           בלי תמונות שהועלו נשארת ברירת המחדל (וידאו / רקע שבת). */
+        function showSlide(index) {
+          var images = settings.images;
+          if (!images.length) return;
+          slideIndex = ((index % images.length) + images.length) % images.length;
+          var nextLayer = slideLayers[1 - activeLayer];
+          var currentLayer = slideLayers[activeLayer];
+          if (nextLayer.getAttribute("src") !== images[slideIndex]) {
+            nextLayer.src = images[slideIndex];
+          }
+          nextLayer.classList.add("active");
+          currentLayer.classList.remove("active");
+          activeLayer = 1 - activeLayer;
+        }
+        function startSlideshow() {
+          stopSlideshow();
+          appliedImages = settings.images;
+          appliedSlideSeconds = settings.slideSeconds;
+          slideLayers.forEach(function (layer) {
+            layer.classList.remove("active");
+            layer.removeAttribute("src");
+          });
+          activeLayer = 0;
+          showSlide(0);
+          if (settings.images.length > 1) {
+            slideTimer = setInterval(function () { showSlide(slideIndex + 1); },
+              settings.slideSeconds * 1000);
+          }
+        }
+        function stopSlideshow() {
+          if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+        }
+
+        /* מה מוצג כרקע כרגע: "video" | "shabbat" | "slides" */
+        function desiredBgMode(now) {
+          var inShabbat = shabbatEntryMs > 0 && now >= shabbatEntryMs && now < motzeiMs;
+          var restDay = inShabbat || isYomTovNow(now);
+          var hasImages = settings.images.length > 0;
+          if (settings.bgMode === "shabbat") return "shabbat";
+          if (settings.bgMode === "video") return "video";
+          if (settings.bgMode === "images") return hasImages ? "slides" : (restDay ? "shabbat" : "video");
+          if (settings.bgMode === "autoImages") return restDay ? "shabbat" : (hasImages ? "slides" : "video");
+          return restDay ? "shabbat" : "video"; /* auto — ברירת המחדל */
+        }
         function updateHeroMedia() {
-          var now = Date.now();
-          var inShabbat = candleMs > 0 && now >= candleMs && now < motzeiMs;
-          var showVideo;
-          if (settings.bgMode === "shabbat") showVideo = false;
-          else if (settings.bgMode === "video") showVideo = true;
-          else showVideo = !inShabbat && !isYomTovNow(now);
+          var mode = desiredBgMode(Date.now());
+          var showVideo = mode === "video";
+          var showSlides = mode === "slides";
           var src = showVideo ? buildVideoSrc() : "";
-          if (showVideo === videoMode && src === currentVideoSrc) return;
-          videoMode = showVideo;
+          var slidesStale = showSlides &&
+            (appliedImages !== settings.images || appliedSlideSeconds !== settings.slideSeconds);
+          if (mode === videoMode && src === currentVideoSrc && !slidesStale) return;
+          var modeChanged = mode !== videoMode;
+          videoMode = mode;
           currentVideoSrc = src;
           heroMedia.classList.toggle("video-mode", showVideo);
+          heroMedia.classList.toggle("slides-mode", showSlides);
           heroVideo.hidden = !showVideo;
+          heroSlides.hidden = !showSlides;
           if (showVideo) {
-            rebbeVideo.src = src;
+            if (rebbeVideo.getAttribute("src") !== src) rebbeVideo.src = src;
             videoCredit.href = entryToUrl(settings.videos[0]);
             var isDefaultList = settings.videos.length === 1 &&
               settings.videos[0].type === "video" && settings.videos[0].id === VIDEO_ID;
             creditFull.textContent = isDefaultList ? "וידאו של הרבי · JEM בעברית · " : "";
           } else {
-            /* מסירים את הנגן לגמרי, כדי שלא ימשיך להתנגן על רקע השבת */
+            /* מסירים את הנגן לגמרי, כדי שלא ימשיך להתנגן על רקע השבת/התמונות */
             rebbeVideo.removeAttribute("src");
+          }
+          if (showSlides) {
+            if (modeChanged || slidesStale) startSlideshow();
+          } else {
+            stopSlideshow();
+            appliedImages = null;
           }
         }
         soundBtn.addEventListener("click", function () {
@@ -1350,6 +1539,16 @@
         var volumeValue = document.getElementById("volumeValue");
         var messageInput = document.getElementById("messageInput");
         var settingsError = document.getElementById("settingsError");
+        var imageUpload = document.getElementById("imageUpload");
+        var imageThumbs = document.getElementById("imageThumbs");
+        var imagesRow = document.getElementById("imagesRow");
+        var imagesCount = document.getElementById("imagesCount");
+        var imagesStatus = document.getElementById("imagesStatus");
+        var slideSecondsSelect = document.getElementById("slideSeconds");
+        var imagesDrop = document.getElementById("imagesDrop");
+        /* תמונות בעריכה: נשמרות רק בלחיצה על "שמירה והחלה" */
+        var draftImages = [];
+        var processingImages = false;
 
         function addVideoRow(value) {
           var row = document.createElement("div");
@@ -1374,6 +1573,132 @@
           videoRows.appendChild(row);
           return input;
         }
+        function renderThumbs() {
+          imageThumbs.innerHTML = "";
+          draftImages.forEach(function (src, index) {
+            var thumb = document.createElement("div");
+            thumb.className = "thumb";
+            var img = document.createElement("img");
+            img.src = src;
+            img.alt = "תמונה שהועלתה " + (index + 1);
+            var num = document.createElement("span");
+            num.className = "thumb-num";
+            num.textContent = index + 1;
+            var remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "thumb-remove";
+            remove.textContent = "✕";
+            remove.setAttribute("aria-label", "הסרת תמונה " + (index + 1));
+            remove.addEventListener("click", function () {
+              draftImages.splice(index, 1);
+              renderThumbs();
+            });
+            thumb.appendChild(img);
+            thumb.appendChild(num);
+            thumb.appendChild(remove);
+            imageThumbs.appendChild(thumb);
+          });
+          imagesRow.hidden = draftImages.length === 0;
+          imagesCount.textContent = draftImages.length === 1
+            ? "תמונה אחת" : draftImages.length + " תמונות במצגת";
+        }
+        /* הקטנת תמונה שהועלתה לפני השמירה בדפדפן, כדי שכמה תמונות
+           ייכנסו במכסת האחסון ויישארו אחרי רענון */
+        function processImageFile(file) {
+          return new Promise(function (resolve, reject) {
+            if (!file || file.type.indexOf("image/") !== 0) { reject(new Error("not-image")); return; }
+            var reader = new FileReader();
+            reader.onerror = function () { reject(new Error("read")); };
+            reader.onload = function () {
+              var dataUrl = reader.result;
+              /* GIF מונפש קטן נשמר כמו שהוא, כדי לא לאבד את ההנפשה */
+              if (file.type === "image/gif" && dataUrl.length < 1500000) { resolve(dataUrl); return; }
+              var img = new Image();
+              img.onerror = function () { reject(new Error("decode")); };
+              img.onload = function () {
+                var maxSide = 1600;
+                var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+                var w = Math.max(1, Math.round(img.naturalWidth * scale));
+                var h = Math.max(1, Math.round(img.naturalHeight * scale));
+                var canvas = document.createElement("canvas");
+                canvas.width = w; canvas.height = h;
+                var ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#101d42";
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL("image/jpeg", 0.82));
+              };
+              img.src = dataUrl;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+        function handleImageFiles(fileList) {
+          var files = Array.prototype.slice.call(fileList || []);
+          if (!files.length || processingImages) return;
+          processingImages = true;
+          imagesStatus.hidden = false;
+          imagesStatus.textContent = "מעבד את התמונות…";
+          var added = 0, failed = 0;
+          var chain = Promise.resolve();
+          files.forEach(function (file) {
+            chain = chain.then(function () {
+              if (draftImages.length >= 30) { failed++; return null; }
+              return processImageFile(file).then(function (src) {
+                draftImages.push(src);
+                added++;
+                renderThumbs();
+              }, function () { failed++; });
+            });
+          });
+          chain.then(function () {
+            processingImages = false;
+            if (added > 0) {
+              /* בחירה אוטומטית של רקע התמונות, כדי שמיד אחרי השמירה
+                 יראו אותן; אפשר לשנות למטה לפני השמירה */
+              var checked = document.querySelector('input[name="bgMode"]:checked');
+              if (!checked || (checked.value !== "images" && checked.value !== "autoImages")) {
+                document.querySelectorAll('input[name="bgMode"]').forEach(function (radio) {
+                  radio.checked = radio.value === "images";
+                });
+              }
+              imagesStatus.textContent = "התווספו " + added + " תמונות. לחצו ״שמירה והחלה״ כדי להציג אותן על המסך." +
+                (failed ? " (" + failed + " קבצים לא נקלטו)" : "");
+            } else {
+              imagesStatus.textContent = "לא נקלטה אף תמונה — ודאו שהקבצים הם תמונות (JPG / PNG).";
+            }
+          });
+        }
+        imageUpload.addEventListener("change", function () {
+          handleImageFiles(imageUpload.files);
+          imageUpload.value = "";
+        });
+        ["dragenter", "dragover"].forEach(function (eventName) {
+          imagesDrop.addEventListener(eventName, function (event) {
+            event.preventDefault();
+            imagesDrop.classList.add("drag-over");
+          });
+        });
+        ["dragleave", "drop"].forEach(function (eventName) {
+          imagesDrop.addEventListener(eventName, function (event) {
+            event.preventDefault();
+            imagesDrop.classList.remove("drag-over");
+          });
+        });
+        imagesDrop.addEventListener("drop", function (event) {
+          if (event.dataTransfer) handleImageFiles(event.dataTransfer.files);
+        });
+        document.getElementById("clearImagesBtn").addEventListener("click", function () {
+          draftImages = [];
+          renderThumbs();
+          imagesStatus.hidden = true;
+          var checked = document.querySelector('input[name="bgMode"]:checked');
+          if (checked && (checked.value === "images" || checked.value === "autoImages")) {
+            document.querySelectorAll('input[name="bgMode"]').forEach(function (radio) {
+              radio.checked = radio.value === "auto";
+            });
+          }
+        });
         function populatePanel() {
           videoRows.innerHTML = "";
           settings.videos.forEach(function (v) { addVideoRow(entryToUrl(v)); });
@@ -1385,6 +1710,10 @@
           volumeRange.value = settings.volume;
           volumeValue.textContent = settings.volume + "%";
           messageInput.value = settings.message;
+          draftImages = settings.images.slice();
+          slideSecondsSelect.value = String(settings.slideSeconds);
+          imagesStatus.hidden = true;
+          renderThumbs();
           settingsError.hidden = true;
         }
         function openPanel() {
@@ -1439,20 +1768,46 @@
             settingsError.hidden = false;
             return;
           }
+          if (processingImages) {
+            settingsError.textContent = "התמונות עדיין מעובדות — חכו רגע ולחצו שוב על שמירה.";
+            settingsError.hidden = false;
+            return;
+          }
           var bgMode = document.querySelector('input[name="bgMode"]:checked');
+          var chosenBg = bgMode ? bgMode.value : "auto";
+          if ((chosenBg === "images" || chosenBg === "autoImages") && !draftImages.length) {
+            settingsError.textContent = "בחרתם להציג את התמונות שלכם, אבל לא הועלו תמונות — העלו תמונה או בחרו רקע אחר.";
+            settingsError.hidden = false;
+            return;
+          }
+          var previousSettings = settings;
           settings = {
             videos: entries,
             soundOn: soundToggle.checked,
             volume: +volumeRange.value,
-            bgMode: bgMode ? bgMode.value : "auto",
-            message: messageInput.value
+            bgMode: chosenBg,
+            message: messageInput.value,
+            images: draftImages.slice(),
+            slideSeconds: +slideSecondsSelect.value || 10
           };
-          saveSettings();
+          if (!saveSettings()) {
+            /* מכסת האחסון של הדפדפן מלאה — לא מאבדים את ההגדרות הקודמות */
+            settings = previousSettings;
+            settingsError.textContent = "התמונות גדולות מדי לשמירה בדפדפן הזה. הסירו חלק מהתמונות ונסו שוב.";
+            settingsError.hidden = false;
+            return;
+          }
           settingsBackdrop.hidden = true;
           applySettings();
         });
         document.getElementById("settingsReset").addEventListener("click", function () {
+          /* חוזרים לתצוגת ברירת המחדל, אבל לא מוחקים תמונות שהועלו —
+             למחיקתן יש כפתור נפרד בסעיף התמונות */
+          var keptImages = settings.images;
+          var keptSlideSeconds = settings.slideSeconds;
           settings = defaultSettings();
+          settings.images = keptImages;
+          settings.slideSeconds = keptSlideSeconds;
           saveSettings();
           populatePanel();
           applySettings();
