@@ -362,6 +362,158 @@
         font-variant-numeric: tabular-nums;
       }
 
+      /* הודעה חופשית על המסך (נערכת בפאנל העריכה; ריקה = לא מוצגת) */
+      .notice-banner {
+        align-self: center;
+        margin: 1.2vh 0 0;
+        max-width: 100%;
+        text-align: center;
+        font-family: "Frank Ruhl Libre", serif;
+        font-size: min(2.8vh, 1.7vw);
+        font-weight: 700;
+        line-height: 1.35;
+        color: #fdfaf0;
+        background: rgba(185, 138, 47, 0.18);
+        border: 1px solid rgba(227, 185, 89, 0.65);
+        border-radius: 1.6vh;
+        padding: 1vh 1.8vw;
+        white-space: pre-line;
+      }
+      .notice-banner[hidden] { display: none; }
+
+      /* כפתור עריכה קטן ודיסקרטי בפינה, כדי לא לקלקל את התצוגה */
+      .edit-btn {
+        position: fixed;
+        left: 14px;
+        bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 40;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        background: rgba(10, 20, 48, 0.55);
+        border: 1px solid rgba(227, 185, 89, 0.35);
+        border-radius: 999px;
+        padding: 6px 14px;
+        cursor: pointer;
+        opacity: 0.55;
+        transition: opacity 0.2s ease;
+      }
+      .edit-btn:hover, .edit-btn:focus-visible { opacity: 1; color: #fdfaf0; }
+
+      /* פאנל עריכת התצוגה */
+      .settings-backdrop {
+        position: fixed; inset: 0; z-index: 50;
+        background: rgba(5, 10, 28, 0.74);
+        display: flex; align-items: center; justify-content: center;
+        padding: 16px;
+      }
+      .settings-backdrop[hidden] { display: none; }
+      .settings-panel {
+        width: min(580px, 100%);
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+        background: linear-gradient(160deg, var(--navy-2), var(--navy) 70%);
+        border: 1px solid rgba(227, 185, 89, 0.55);
+        border-radius: 20px;
+        padding: 22px 24px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      .settings-head {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 6px;
+      }
+      .settings-head h2 {
+        font-family: "Frank Ruhl Libre", serif;
+        font-size: 1.55rem; margin: 0; color: #fdfaf0;
+      }
+      .settings-close {
+        font-family: inherit; font-size: 1.05rem; line-height: 1;
+        color: var(--ink-soft); background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px; width: 34px; height: 34px; cursor: pointer;
+      }
+      .settings-close:hover { color: #fdfaf0; }
+      .settings-section { margin-top: 18px; }
+      .settings-section h3 {
+        margin: 0 0 4px; font-size: 1.05rem; color: var(--gold-bright);
+      }
+      .settings-hint { margin: 0 0 10px; font-size: 0.88rem; color: var(--ink-faint); }
+      .video-row { display: flex; gap: 8px; margin-bottom: 8px; }
+      .video-row input {
+        flex: 1; min-width: 0;
+        font-family: inherit; font-size: 0.95rem;
+        color: #fdfaf0;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(227, 185, 89, 0.35);
+        border-radius: 10px; padding: 10px 12px;
+        direction: ltr; text-align: left;
+      }
+      .video-row input.invalid { border-color: #e07a5f; }
+      .video-remove {
+        font-family: inherit; font-size: 0.95rem;
+        color: var(--ink-soft); background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 10px; padding: 0 13px; cursor: pointer;
+      }
+      .video-remove:hover { color: #ffb4a2; border-color: #e07a5f; }
+      .add-video-btn {
+        width: 100%; font-family: inherit; font-size: 0.95rem; font-weight: 700;
+        color: var(--gold-bright); background: transparent;
+        border: 1px dashed rgba(227, 185, 89, 0.55);
+        border-radius: 10px; padding: 10px; cursor: pointer;
+      }
+      .add-video-btn:hover { background: rgba(227, 185, 89, 0.1); }
+      .bg-options { display: flex; flex-direction: column; gap: 8px; }
+      .bg-option {
+        display: flex; align-items: center; gap: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px; padding: 10px 14px; cursor: pointer;
+        font-weight: 600; color: var(--ink-soft);
+      }
+      .bg-option:has(input:checked) {
+        border-color: var(--gold-bright);
+        background: rgba(227, 185, 89, 0.12);
+        color: #fdfaf0;
+      }
+      .bg-option input { accent-color: var(--gold-bright); width: 18px; height: 18px; }
+      .audio-row {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        font-weight: 600; color: var(--ink-soft);
+      }
+      .audio-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+      .audio-row input[type="checkbox"] { accent-color: var(--gold-bright); width: 19px; height: 19px; }
+      .audio-row input[type="range"] { flex: 1; min-width: 140px; accent-color: var(--gold-bright); }
+      .volume-value { min-width: 3.2em; text-align: center; color: #fdfaf0; font-variant-numeric: tabular-nums; }
+      .message-input {
+        width: 100%; font-family: inherit; font-size: 1rem;
+        color: #fdfaf0;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(227, 185, 89, 0.35);
+        border-radius: 12px; padding: 11px 13px;
+        resize: vertical; min-height: 74px;
+      }
+      .settings-error { margin: 14px 0 0; color: #ffb4a2; font-weight: 700; font-size: 0.92rem; }
+      .settings-error[hidden] { display: none; }
+      .settings-actions {
+        display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;
+      }
+      .settings-actions button {
+        font-family: inherit; font-size: 1rem; font-weight: 800;
+        border-radius: 999px; padding: 11px 22px; cursor: pointer;
+      }
+      .save-btn {
+        background: var(--gold-bright); color: #101d42;
+        border: 1px solid var(--gold-bright);
+      }
+      .save-btn:hover { background: #fdfaf0; }
+      .reset-btn, .cancel-btn {
+        background: transparent; color: var(--ink-soft);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .reset-btn:hover, .cancel-btn:hover { color: #fdfaf0; }
+      .settings-note { margin: 14px 0 0; font-size: 0.85rem; color: var(--ink-faint); }
+
       /* מסך רחב (1920×1080): התצוגה ממלאת את כל החלון, בלי גלילה */
       @media (min-width: 861px) {
         body { height: 100dvh; overflow: hidden; }
@@ -417,6 +569,9 @@
         .clock-line { font-size: 0.98rem; padding: 6px 16px; margin-bottom: 18px; gap: 2px 10px; }
         .clock-time { font-size: 1.2rem; }
         .daily-times { font-size: 0.9rem; margin-top: 18px; line-height: 1.7; white-space: normal; }
+        .notice-banner { font-size: 1.05rem; margin-top: 18px; padding: 10px 16px; border-radius: 14px; }
+        .settings-panel { padding: 18px 16px; border-radius: 16px; }
+        .settings-actions button { flex: 1; padding: 11px 10px; }
       }
     </style>
   </head>
@@ -434,7 +589,7 @@
             allowfullscreen
             referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
-          <a class="video-credit" href="https://www.youtube.com/watch?v=ofB-EvawV2A" target="_blank" rel="noopener"><span class="credit-full">וידאו של הרבי · JEM בעברית · </span>▶ לצפייה ביוטיוב ↗</a>
+          <a class="video-credit" id="videoCredit" href="https://www.youtube.com/watch?v=ofB-EvawV2A" target="_blank" rel="noopener"><span class="credit-full" id="creditFull">וידאו של הרבי · JEM בעברית · </span>▶ לצפייה ביוטיוב ↗</a>
           <button type="button" class="sound-btn" id="soundBtn" aria-pressed="false">🔊 להפעלת קול</button>
         </div>
       </div>
@@ -496,8 +651,61 @@
           סוף זמן קריאת שמע <b id="shemaTime">–</b> ·
           שקיעה <b id="shkiaTime">–</b>
         </p>
+        <!-- הודעה חופשית מהפאנל; מוצגת רק כשיש טקסט -->
+        <p class="notice-banner" id="noticeBanner" hidden></p>
       </div>
     </header>
+
+    <!-- כפתור עריכה דיסקרטי + פאנל הגדרות התצוגה -->
+    <button type="button" class="edit-btn" id="editBtn" aria-haspopup="dialog">⚙ עריכה</button>
+    <div class="settings-backdrop" id="settingsBackdrop" hidden>
+      <div class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="settings-head">
+          <h2 id="settingsTitle">עריכת התצוגה</h2>
+          <button type="button" class="settings-close" id="settingsClose" aria-label="סגירה">✕</button>
+        </div>
+
+        <section class="settings-section">
+          <h3>סרטי יוטיוב — מתנגנים בלולאה</h3>
+          <p class="settings-hint">הדביקו קישור לסרטון בכל שורה. כמה סרטונים יתנגנו אחד אחרי השני ויחזרו להתחלה בלולאה. אפשר להדביק גם קישור לפלייליסט שלם.</p>
+          <div id="videoRows"></div>
+          <button type="button" class="add-video-btn" id="addVideoBtn">+ הוספת סרטון</button>
+        </section>
+
+        <section class="settings-section">
+          <h3>רקע התצוגה</h3>
+          <div class="bg-options">
+            <label class="bg-option"><input type="radio" name="bgMode" value="auto" /> אוטומטי — וידאו בימי חול, רקע שבת בשבת ובחג</label>
+            <label class="bg-option"><input type="radio" name="bgMode" value="shabbat" /> רקע שבת תמיד</label>
+            <label class="bg-option"><input type="radio" name="bgMode" value="video" /> וידאו תמיד</label>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3>אודיו</h3>
+          <div class="audio-row">
+            <label><input type="checkbox" id="soundToggle" /> קול מופעל</label>
+            <label for="volumeRange">עוצמת קול</label>
+            <input type="range" id="volumeRange" min="0" max="100" step="5" value="100" />
+            <span class="volume-value" id="volumeValue">100%</span>
+          </div>
+          <p class="settings-hint">הדפדפן מתחיל את הווידאו מושתק. אם הקול לא מתחיל לבד אחרי רענון, לחצו על כפתור הקול שעל הווידאו.</p>
+        </section>
+
+        <section class="settings-section">
+          <h3>הודעה על המסך</h3>
+          <textarea class="message-input" id="messageInput" rows="3" placeholder="כתבו כאן הודעה שתוצג על המסך, למשל: שיעור תניא ביום שלישי בשעה 20:00. להשאיר ריק = בלי הודעה"></textarea>
+        </section>
+
+        <p class="settings-error" id="settingsError" hidden></p>
+        <div class="settings-actions">
+          <button type="button" class="save-btn" id="settingsSave">שמירה והחלה</button>
+          <button type="button" class="reset-btn" id="settingsReset">איפוס לברירת מחדל</button>
+          <button type="button" class="cancel-btn" id="settingsCancel">סגירה</button>
+        </div>
+        <p class="settings-note">ההגדרות נשמרות בדפדפן הזה ויישארו גם אחרי רענון הדף.</p>
+      </div>
+    </div>
 
     <script>
       (function () {
@@ -526,6 +734,83 @@
            הווידאו מתחיל מושתק (כך הדפדפן מרשה ניגון אוטומטי); כפתור
            "להפעלת קול" על הווידאו מפעיל את הקול. */
         var VIDEO_ID = "ofB-EvawV2A";
+
+        /* ----- הגדרות תצוגה הניתנות לעריכה (כפתור "עריכה" בפינה) -----
+           נשמרות ב־localStorage של הדפדפן על המסך, כך שהן נשארות גם
+           אחרי רענון. ברירת המחדל: וידאו JEM בעברית בימי חול ורקע
+           שולחן שבת בשבת ובחג, בלי הודעה. */
+        var SETTINGS_KEY = "beitChabadDisplaySettings.v1";
+        function defaultSettings() {
+          return {
+            videos: [{ type: "video", id: VIDEO_ID }],
+            soundOn: false,
+            volume: 100,
+            bgMode: "auto", /* auto | shabbat | video */
+            message: ""
+          };
+        }
+        function loadSettings() {
+          var s = defaultSettings();
+          try {
+            var raw = window.localStorage.getItem(SETTINGS_KEY);
+            if (!raw) return s;
+            var p = JSON.parse(raw);
+            if (p && Array.isArray(p.videos)) {
+              var vids = p.videos.filter(function (v) {
+                return v && (v.type === "video" || v.type === "playlist") &&
+                  typeof v.id === "string" && /^[A-Za-z0-9_-]+$/.test(v.id);
+              });
+              if (vids.length) s.videos = vids;
+            }
+            if (p && typeof p.soundOn === "boolean") s.soundOn = p.soundOn;
+            if (p && typeof p.volume === "number" && isFinite(p.volume)) {
+              s.volume = Math.max(0, Math.min(100, Math.round(p.volume)));
+            }
+            if (p && ["auto", "shabbat", "video"].indexOf(p.bgMode) !== -1) s.bgMode = p.bgMode;
+            if (p && typeof p.message === "string") s.message = p.message;
+          } catch (err) { /* localStorage חסום — ממשיכים עם ברירת המחדל */ }
+          return s;
+        }
+        var settings = loadSettings();
+        function saveSettings() {
+          try {
+            window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+          } catch (err) { /* בלי שמירה — ההגדרות יחולו עד הרענון הבא */ }
+        }
+
+        /* פירוש קישור יוטיוב שהודבק בפאנל: סרטון יחיד או פלייליסט שלם.
+           מקבל כתובת watch / youtu.be / shorts / live / embed / playlist,
+           או מזהה סרטון גולמי. מחזיר null אם לא זוהה. */
+        function parseYouTubeEntry(raw) {
+          var text = (raw || "").trim();
+          if (!text) return null;
+          if (/^[A-Za-z0-9_-]{11}$/.test(text)) return { type: "video", id: text };
+          if (/^(PL|UU|OL|LL|FL)[A-Za-z0-9_-]{10,}$/.test(text)) return { type: "playlist", id: text };
+          var urlText = /^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : "https://" + text;
+          var url;
+          try { url = new URL(urlText); } catch (err) { return null; }
+          var host = url.hostname.replace(/^www\.|^m\./, "");
+          var listId = url.searchParams.get("list");
+          var videoId = url.searchParams.get("v");
+          var parts = url.pathname.split("/").filter(Boolean);
+          if (host === "youtu.be" && parts[0]) videoId = parts[0];
+          if ((host === "youtube.com" || host === "youtube-nocookie.com") &&
+              ["shorts", "embed", "live", "v"].indexOf(parts[0]) !== -1 && parts[1]) {
+            videoId = parts[1];
+          }
+          if (host !== "youtube.com" && host !== "youtube-nocookie.com" && host !== "youtu.be") return null;
+          /* קישור עם פלייליסט (חוץ ממיקס RD, שלא ניתן להטמעה) מנגן את כל הפלייליסט */
+          if (listId && /^[A-Za-z0-9_-]+$/.test(listId) && listId.indexOf("RD") !== 0) {
+            return { type: "playlist", id: listId };
+          }
+          if (videoId && /^[A-Za-z0-9_-]{11}$/.test(videoId)) return { type: "video", id: videoId };
+          return null;
+        }
+        function entryToUrl(entry) {
+          return entry.type === "playlist"
+            ? "https://www.youtube.com/playlist?list=" + entry.id
+            : "https://www.youtube.com/watch?v=" + entry.id;
+        }
         /* זמני היום לפי חב״ד (אדמו״ר הזקן): הנץ ושקיעה הנראים — קצה השמש
            0.833° מתחת לאופק (זווית זניט 90.833); השעות הזמניות נמדדות מהנץ
            האמיתי לשקיעה האמיתית — השמש 1.583° מתחת לאופק (זניט 91.583),
@@ -946,7 +1231,9 @@
         var heroVideo = document.getElementById("heroVideo");
         var rebbeVideo = document.getElementById("rebbeVideo");
         var soundBtn = document.getElementById("soundBtn");
-        var videoMode = null, soundOn = false;
+        var videoCredit = document.getElementById("videoCredit");
+        var creditFull = document.getElementById("creditFull");
+        var videoMode = null, currentVideoSrc = "";
 
         function isYomTovNow(now) {
           /* התאריך העברי מתחלף בשקיעה, כמו בשעון */
@@ -958,56 +1245,217 @@
           if (hd.month === 3) return hd.day === 6;
           return false;
         }
+        /* כתובת ההטמעה מרשימת הסרטונים שבהגדרות.
+           תיקון שגיאה 153 (הטמעה בלי זהות/Referer, נפוץ ב־WebView בתוך
+           אפליקציות): youtube.com/embed (לא youtube-nocookie), עם
+           enablejsapi ועם origin ו־widget_referrer של הדף כשהם קיימים.
+           כמה סרטונים: הראשון בכתובת והשאר בפרמטר playlist, כשהראשון
+           חוזר בסוף הרשימה — כך הלולאה עוברת על כולם וחוזרת להתחלה.
+           פלייליסט שלם מוטמע דרך videoseries. הווידאו תמיד מתחיל מושתק
+           (כך הדפדפן מרשה ניגון אוטומטי); הקול מופעל אחרי הטעינה אם
+           כך הוגדר. */
+        function buildVideoSrc() {
+          var params =
+            "autoplay=1&mute=1&loop=1" +
+            "&controls=1&rel=0&hl=he&cc_load_policy=1&cc_lang_pref=he" +
+            "&playsinline=1&enablejsapi=1";
+          var pageOrigin = window.location && window.location.origin;
+          if (pageOrigin && pageOrigin !== "null") {
+            params += "&origin=" + encodeURIComponent(pageOrigin) +
+                      "&widget_referrer=" + encodeURIComponent(pageOrigin);
+          }
+          var playlistEntry = null;
+          settings.videos.forEach(function (v) {
+            if (!playlistEntry && v.type === "playlist") playlistEntry = v;
+          });
+          if (playlistEntry) {
+            return "https://www.youtube.com/embed/videoseries?list=" +
+              playlistEntry.id + "&" + params;
+          }
+          var ids = settings.videos.map(function (v) { return v.id; });
+          var loopList = ids.slice(1).concat(ids[0]).join(",");
+          return "https://www.youtube.com/embed/" + ids[0] +
+            "?" + params + "&playlist=" + loopList;
+        }
+        function playerCommand(func, args) {
+          if (!rebbeVideo.contentWindow) return;
+          rebbeVideo.contentWindow.postMessage(
+            JSON.stringify({ event: "command", func: func, args: args || [] }),
+            "https://www.youtube.com"
+          );
+        }
+        function syncSoundBtn() {
+          soundBtn.textContent = settings.soundOn ? "🔇 להשתקת קול" : "🔊 להפעלת קול";
+          soundBtn.setAttribute("aria-pressed", settings.soundOn ? "true" : "false");
+        }
+        /* החלת הגדרות האודיו על הנגן; בלי ארגומנטים — מההגדרות השמורות */
+        function applyAudio(soundOn, volume) {
+          if (typeof soundOn !== "boolean") soundOn = settings.soundOn;
+          if (typeof volume !== "number") volume = settings.volume;
+          if (soundOn) {
+            playerCommand("unMute");
+            playerCommand("setVolume", [volume]);
+            playerCommand("playVideo");
+          } else {
+            playerCommand("mute");
+          }
+        }
+        rebbeVideo.addEventListener("load", function () {
+          if (settings.soundOn) setTimeout(function () { applyAudio(); }, 800);
+        });
         function updateHeroMedia() {
           var now = Date.now();
           var inShabbat = candleMs > 0 && now >= candleMs && now < motzeiMs;
-          var showVideo = !inShabbat && !isYomTovNow(now);
-          if (showVideo === videoMode) return;
+          var showVideo;
+          if (settings.bgMode === "shabbat") showVideo = false;
+          else if (settings.bgMode === "video") showVideo = true;
+          else showVideo = !inShabbat && !isYomTovNow(now);
+          var src = showVideo ? buildVideoSrc() : "";
+          if (showVideo === videoMode && src === currentVideoSrc) return;
           videoMode = showVideo;
+          currentVideoSrc = src;
           heroMedia.classList.toggle("video-mode", showVideo);
           heroVideo.hidden = !showVideo;
           if (showVideo) {
-            /* תיקון שגיאה 153 (הטמעה בלי זהות/Referer, נפוץ ב־WebView
-               בתוך אפליקציות): סרטון יחיד ב־youtube.com/embed (לא
-               youtube-nocookie ולא פלייליסט videoseries), עם enablejsapi
-               ועם origin ו־widget_referrer של הדף כשהם קיימים.
-               לולאה של סרטון יחיד דורשת loop=1 וגם playlist של אותו סרטון. */
-            var src =
-              "https://www.youtube.com/embed/" + VIDEO_ID +
-              "?autoplay=1&mute=" + (soundOn ? "0" : "1") +
-              "&loop=1&playlist=" + VIDEO_ID +
-              "&controls=1&rel=0&hl=he&cc_load_policy=1&cc_lang_pref=he" +
-              "&playsinline=1&enablejsapi=1";
-            var pageOrigin = window.location && window.location.origin;
-            if (pageOrigin && pageOrigin !== "null") {
-              src += "&origin=" + encodeURIComponent(pageOrigin) +
-                     "&widget_referrer=" + encodeURIComponent(pageOrigin);
-            }
             rebbeVideo.src = src;
+            videoCredit.href = entryToUrl(settings.videos[0]);
+            var isDefaultList = settings.videos.length === 1 &&
+              settings.videos[0].type === "video" && settings.videos[0].id === VIDEO_ID;
+            creditFull.textContent = isDefaultList ? "וידאו של הרבי · JEM בעברית · " : "";
           } else {
-            /* מסירים את הנגן לגמרי, כדי שלא ימשיך להתנגן בשבת/בחג */
+            /* מסירים את הנגן לגמרי, כדי שלא ימשיך להתנגן על רקע השבת */
             rebbeVideo.removeAttribute("src");
           }
         }
         soundBtn.addEventListener("click", function () {
-          soundOn = !soundOn;
-          soundBtn.textContent = soundOn ? "🔇 להשתקת קול" : "🔊 להפעלת קול";
-          soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
-          if (rebbeVideo.contentWindow) {
-            var commands = soundOn ? ["unMute", "playVideo"] : ["mute"];
-            commands.forEach(function (func) {
-              rebbeVideo.contentWindow.postMessage(
-                JSON.stringify({ event: "command", func: func, args: [] }),
-                "https://www.youtube.com"
-              );
-            });
-            if (soundOn) {
-              rebbeVideo.contentWindow.postMessage(
-                JSON.stringify({ event: "command", func: "setVolume", args: [100] }),
-                "https://www.youtube.com"
-              );
-            }
+          settings.soundOn = !settings.soundOn;
+          saveSettings();
+          syncSoundBtn();
+          applyAudio();
+        });
+
+        /* ----- הודעה על המסך ----- */
+        var noticeBanner = document.getElementById("noticeBanner");
+        function renderMessage() {
+          var text = settings.message.trim();
+          noticeBanner.textContent = text;
+          noticeBanner.hidden = !text;
+        }
+
+        /* ----- פאנל העריכה ----- */
+        var settingsBackdrop = document.getElementById("settingsBackdrop");
+        var videoRows = document.getElementById("videoRows");
+        var soundToggle = document.getElementById("soundToggle");
+        var volumeRange = document.getElementById("volumeRange");
+        var volumeValue = document.getElementById("volumeValue");
+        var messageInput = document.getElementById("messageInput");
+        var settingsError = document.getElementById("settingsError");
+
+        function addVideoRow(value) {
+          var row = document.createElement("div");
+          row.className = "video-row";
+          var input = document.createElement("input");
+          input.type = "url";
+          input.placeholder = "https://www.youtube.com/watch?v=…";
+          input.value = value || "";
+          input.setAttribute("aria-label", "קישור לסרטון יוטיוב");
+          input.addEventListener("input", function () { input.classList.remove("invalid"); });
+          var remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "video-remove";
+          remove.textContent = "✕";
+          remove.setAttribute("aria-label", "הסרת הסרטון מהרשימה");
+          remove.addEventListener("click", function () {
+            if (videoRows.children.length > 1) row.remove();
+            else input.value = "";
+          });
+          row.appendChild(input);
+          row.appendChild(remove);
+          videoRows.appendChild(row);
+          return input;
+        }
+        function populatePanel() {
+          videoRows.innerHTML = "";
+          settings.videos.forEach(function (v) { addVideoRow(entryToUrl(v)); });
+          if (!videoRows.children.length) addVideoRow("");
+          document.querySelectorAll('input[name="bgMode"]').forEach(function (radio) {
+            radio.checked = radio.value === settings.bgMode;
+          });
+          soundToggle.checked = settings.soundOn;
+          volumeRange.value = settings.volume;
+          volumeValue.textContent = settings.volume + "%";
+          messageInput.value = settings.message;
+          settingsError.hidden = true;
+        }
+        function openPanel() {
+          populatePanel();
+          settingsBackdrop.hidden = false;
+        }
+        function closePanel() {
+          settingsBackdrop.hidden = true;
+          applyAudio(); /* ביטול תצוגה מקדימה של אודיו שלא נשמרה */
+        }
+        function applySettings() {
+          renderMessage();
+          syncSoundBtn();
+          updateHeroMedia();
+          applyAudio();
+        }
+        document.getElementById("editBtn").addEventListener("click", openPanel);
+        document.getElementById("settingsClose").addEventListener("click", closePanel);
+        document.getElementById("settingsCancel").addEventListener("click", closePanel);
+        settingsBackdrop.addEventListener("click", function (event) {
+          if (event.target === settingsBackdrop) closePanel();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && !settingsBackdrop.hidden) closePanel();
+        });
+        document.getElementById("addVideoBtn").addEventListener("click", function () {
+          addVideoRow("").focus();
+        });
+        /* תצוגה מקדימה חיה של האודיו בזמן העריכה */
+        soundToggle.addEventListener("change", function () {
+          applyAudio(soundToggle.checked, +volumeRange.value);
+        });
+        volumeRange.addEventListener("input", function () {
+          volumeValue.textContent = volumeRange.value + "%";
+          if (soundToggle.checked) applyAudio(true, +volumeRange.value);
+        });
+        document.getElementById("settingsSave").addEventListener("click", function () {
+          var entries = [], invalid = false;
+          videoRows.querySelectorAll("input").forEach(function (input) {
+            if (!input.value.trim()) return;
+            var entry = parseYouTubeEntry(input.value);
+            if (entry) entries.push(entry);
+            else { invalid = true; input.classList.add("invalid"); }
+          });
+          if (invalid) {
+            settingsError.textContent = "אחד הקישורים לא זוהה כקישור יוטיוב — בדקו את השורה המסומנת.";
+            settingsError.hidden = false;
+            return;
           }
+          if (!entries.length) {
+            settingsError.textContent = "יש להוסיף לפחות סרטון אחד לרשימה.";
+            settingsError.hidden = false;
+            return;
+          }
+          var bgMode = document.querySelector('input[name="bgMode"]:checked');
+          settings = {
+            videos: entries,
+            soundOn: soundToggle.checked,
+            volume: +volumeRange.value,
+            bgMode: bgMode ? bgMode.value : "auto",
+            message: messageInput.value
+          };
+          saveSettings();
+          settingsBackdrop.hidden = true;
+          applySettings();
+        });
+        document.getElementById("settingsReset").addEventListener("click", function () {
+          settings = defaultSettings();
+          saveSettings();
+          populatePanel();
+          applySettings();
         });
 
         function tick() {
@@ -1017,6 +1465,8 @@
           setTimeout(tick, 1000);
         }
 
+        renderMessage();
+        syncSoundBtn();
         renderWeek();
         tick();
       })();
